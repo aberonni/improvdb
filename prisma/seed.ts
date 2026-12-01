@@ -1,13 +1,12 @@
 import fs from "fs";
 
-import { type Prisma, UserRole } from "@prisma/client";
-
 import {
   seedDataFileName,
   type getSeedData,
   sessionTokenUser,
   sessionTokenAdmin,
 } from "@/../prisma/seedUtils";
+import { UserRole } from "@/generated/prisma/client";
 import { db } from "@/server/db";
 
 async function createUsers() {
@@ -99,7 +98,7 @@ async function main() {
 
   const { resources, lessonPlans } = JSON.parse(
     fs.readFileSync(seedDataFileName, "utf8"),
-  ) as Prisma.PromiseReturnType<typeof getSeedData>;
+  ) as Awaited<ReturnType<typeof getSeedData>>;
 
   const relatedResourcesToProcess: { parentId: string; relatedId: string }[] =
     [];

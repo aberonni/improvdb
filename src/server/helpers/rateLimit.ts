@@ -1,8 +1,9 @@
-import { UserRole } from "@prisma/client";
 import * as Sentry from "@sentry/nextjs";
 import { TRPCError } from "@trpc/server";
 import { Ratelimit } from "@upstash/ratelimit";
 import { Redis } from "@upstash/redis";
+
+import { UserRole } from "@/generated/prisma/client";
 
 // Create a new ratelimiter, that allows 3 requests per 1 minute
 const ratelimit =

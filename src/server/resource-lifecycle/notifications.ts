@@ -1,5 +1,4 @@
-import { type PrismaClient } from "@prisma/client";
-
+import { type PrismaClient } from "@/generated/prisma/client";
 import { escapeHtml } from "@/lib/utils";
 import { adminRecipients, type Mailer } from "@/server/mailer";
 

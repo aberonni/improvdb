@@ -6,13 +6,13 @@
  * TL;DR - This is where all the tRPC server stuff is created and plugged in. The pieces you will
  * need to use are documented accordingly near the end.
  */
-import { UserRole } from "@prisma/client";
 import { TRPCError, initTRPC } from "@trpc/server";
 import { type CreateNextContextOptions } from "@trpc/server/adapters/next";
 import { type Session } from "next-auth";
 import superjson from "superjson";
 import { z, ZodError } from "zod";
 
+import { UserRole } from "@/generated/prisma/client";
 import { getServerAuthSession } from "@/server/auth";
 import { db } from "@/server/db";
 import { nextRevalidator, type Revalidator } from "@/server/revalidator";

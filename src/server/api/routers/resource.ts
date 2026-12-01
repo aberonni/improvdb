@@ -1,3 +1,7 @@
+import { TRPCError } from "@trpc/server";
+import { uniqBy } from "lodash";
+import { z } from "zod";
+
 import {
   type CategoriesOnResources,
   type Category,
@@ -5,11 +9,7 @@ import {
   type Resource,
   ResourceType,
   LessonPlanVisibility,
-} from "@prisma/client";
-import { TRPCError } from "@trpc/server";
-import { uniqBy } from "lodash";
-import { z } from "zod";
-
+} from "@/generated/prisma/client";
 import { canViewResource, publishedResourcesWhere } from "@/lib/access";
 import {
   createTRPCRouter,

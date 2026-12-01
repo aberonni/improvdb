@@ -1,6 +1,6 @@
-import { type Prisma } from "@prisma/client";
 import type * as z from "zod";
 
+import { type Prisma } from "@/generated/prisma/client";
 import { type resourceCreateSchema } from "@/utils/zod";
 
 /** What the Resource form submits */

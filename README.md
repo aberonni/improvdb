@@ -103,7 +103,7 @@ SKIP_SCREENSHOT_COMPARISON=1 npx playwright test
 While connected to a production/staging database, run the following:
 
 ```bash
-npx tsx prisma/updateSeedData.ts
+npx tsx --env-file=.env prisma/updateSeedData.ts
 ```
 
 This will pull all resources and all public lesson plans into the `seedData.json` file in the git repository.

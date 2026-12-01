@@ -1,6 +1,5 @@
-import { type ResourceType } from "@prisma/client";
-
 import { LandingPage } from "@/components/landing-page";
+import { type ResourceType } from "@/generated/prisma/client";
 import { EMPTY_CATALOGUE_STATE, TYPE_LANDING_PAGES } from "@/lib/catalogue";
 
 export function TypeLandingPage({ type }: { type: ResourceType }) {

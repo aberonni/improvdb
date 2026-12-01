@@ -1,4 +1,3 @@
-import { type UserRole } from "@prisma/client";
 import { ArrowLeftIcon } from "@radix-ui/react-icons";
 import { useRouter } from "next/router";
 import { useSession, signIn } from "next-auth/react";
@@ -11,6 +10,7 @@ import { SiteHeader } from "@/components/site-header";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { Separator } from "@/components/ui/separator";
+import { type UserRole } from "@/generated/prisma/client";
 import { cn } from "@/lib/utils";
 
 export const PageLayout = ({

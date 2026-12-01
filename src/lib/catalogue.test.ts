@@ -1,6 +1,6 @@
-import { ResourceConfiguration, ResourceType } from "@prisma/client";
 import { describe, expect, it } from "vitest";
 
+import { ResourceConfiguration, ResourceType } from "@/generated/prisma/client";
 import {
   type CatalogueState,
   EMPTY_CATALOGUE_STATE,

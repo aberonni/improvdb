@@ -1,5 +1,3 @@
-import { PrismaAdapter } from "@next-auth/prisma-adapter";
-import { type UserRole } from "@prisma/client";
 import * as Sentry from "@sentry/nextjs";
 import { type GetServerSidePropsContext } from "next";
 import {
@@ -11,6 +9,8 @@ import EmailProvider from "next-auth/providers/email";
 import GoogleProvider from "next-auth/providers/google";
 
 import { env } from "@/env";
+import { type UserRole } from "@/generated/prisma/client";
+import { prismaAdapter } from "@/server/auth-adapter";
 import { db } from "@/server/db";
 import { smtpServer } from "@/server/mailer";
 
@@ -70,7 +70,7 @@ export const authOptions: NextAuthOptions = {
       },
     }),
   },
-  adapter: PrismaAdapter(db),
+  adapter: prismaAdapter(db),
   providers: [
     GoogleProvider({
       clientId: env.GOOGLE_CLIENT_ID,
