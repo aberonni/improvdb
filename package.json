@@ -3,7 +3,6 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "packageManager": "npm@10.9.11",
   "scripts": {
     "build": "prisma generate && prisma migrate deploy && next build --webpack",
     "db:push": "prisma db push",
@@ -111,5 +110,12 @@
     "next-auth": {
       "next": "16"
     }
+  },
+  "allowScripts": {
+    "esbuild": true,
+    "prisma": true,
+    "sharp": true,
+    "@prisma/engines": true,
+    "fsevents": false
   }
 }
