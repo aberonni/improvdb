@@ -1,16 +1,14 @@
-import eslintNextPlugin from "@next/eslint-plugin-next";
 import tseslintParser from "@typescript-eslint/parser";
 import nextCoreWebVitals from "eslint-config-next/core-web-vitals";
 import nextTypescript from "eslint-config-next/typescript";
-import importPlugin from "eslint-plugin-import";
 import noRelativeImportPaths from "eslint-plugin-no-relative-import-paths";
-import reactPlugin from "eslint-plugin-react";
-import reactHooksPlugin from "eslint-plugin-react-hooks";
 
 export default [
   ...nextCoreWebVitals,
   ...nextTypescript,
   {
+    // The files eslint-config-next registers its plugins for
+    files: ["**/*.{js,jsx,mjs,ts,tsx,mts,cts}"],
     languageOptions: {
       parser: tseslintParser,
       parserOptions: {
@@ -25,11 +23,9 @@ export default [
         "@typescript-eslint/parser": [".ts", ".tsx"],
       },
     },
+    // eslint-config-next registers react, react-hooks, import, jsx-a11y and
+    // @next/next, and patches react and import to run on ESLint 10
     plugins: {
-      react: reactPlugin,
-      "react-hooks": reactHooksPlugin,
-      import: importPlugin,
-      next: eslintNextPlugin,
       "no-relative-import-paths": noRelativeImportPaths,
     },
     rules: {
@@ -125,6 +121,8 @@ export default [
     ignores: [
       "node_modules/**",
       "src/generated/**",
+      // Other Claude Code worktrees, each a full checkout CI never lints
+      ".claude/worktrees/**",
       ".next/**",
       "out/**",
       "build/**",
