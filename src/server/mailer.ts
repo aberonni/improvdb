@@ -1,6 +1,9 @@
 import * as Sentry from "@sentry/nextjs";
-import nodemailer from "nodemailer";
-import type SMTPTransport from "nodemailer/lib/smtp-transport";
+import {
+  createTransport,
+  type SMTPTransportOptions,
+  type Transporter,
+} from "nodemailer";
 
 import { env } from "@/env";
 import { type PrismaClient, UserRole } from "@/generated/prisma/client";
@@ -22,7 +25,7 @@ export type Mailer = {
  * The SMTP server every email goes through, sign-in emails included (see
  * src/server/auth.ts). Mailpit in E2E tests, see docker-compose.test.yml.
  */
-export function smtpServer(): SMTPTransport.Options {
+export function smtpServer(): SMTPTransportOptions {
   return {
     host: env.EMAIL_SERVER_HOST,
     port: parseInt(env.EMAIL_SERVER_PORT),
@@ -34,16 +37,16 @@ export function smtpServer(): SMTPTransport.Options {
 }
 
 export function smtpMailer(
-  server: SMTPTransport.Options = smtpServer(),
+  server: SMTPTransportOptions = smtpServer(),
   from: string = env.EMAIL_FROM,
 ): Mailer {
-  let transport: nodemailer.Transporter | undefined;
+  let transport: Transporter | undefined;
 
   return {
     async send(email) {
       if (Array.isArray(email.to) && email.to.length === 0) return;
       try {
-        transport ??= nodemailer.createTransport(server);
+        transport ??= createTransport(server);
         await transport.sendMail({ ...email, from });
       } catch (error) {
         console.error("[mailer] Failed to send email", error);
