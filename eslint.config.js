@@ -125,6 +125,8 @@ export default [
     ignores: [
       "node_modules/**",
       "src/generated/**",
+      // Other Claude Code worktrees, each a full checkout CI never lints
+      ".claude/worktrees/**",
       ".next/**",
       "out/**",
       "build/**",
