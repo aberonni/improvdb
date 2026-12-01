@@ -1,7 +1,7 @@
-import { LessonPlanVisibility } from "@prisma/client";
 import { TRPCError } from "@trpc/server";
 import { z } from "zod";
 
+import { LessonPlanVisibility } from "@/generated/prisma/client";
 import {
   canEditLessonPlan,
   canViewLessonPlan,

@@ -28,7 +28,7 @@ npm run lint         # Run ESLint
 npx prisma db push           # Push schema changes to database
 npx prisma db seed           # Seed database with test data
 npx prisma studio            # Open Prisma Studio GUI
-npx tsx prisma/updateSeedData.ts  # Pull production data to seedData.json
+npx tsx --env-file=.env prisma/updateSeedData.ts  # Pull production data to seedData.json
 ```
 
 ### Testing
@@ -137,7 +137,7 @@ Environment variables are validated using `@t3-oss/env-nextjs` in `src/env.js`. 
 - `UPSTASH_REDIS_REST_URL`, `UPSTASH_REDIS_REST_TOKEN`: Redis for rate limiting (optional in dev)
 
 ### Prisma Schema
-The schema is split across multiple files in `prisma/schema/`. The main `index.prisma` sets up the datasource and generator. Schema uses:
+The schema is split across multiple files in `prisma/schema/`. The main `index.prisma` sets up the datasource and generator. `prisma.config.ts` holds the connection URL, the migrations path and the seed command, and loads `.env` (Prisma 7 no longer does). The client is generated into `src/generated/prisma` (gitignored): import it from `@/generated/prisma/client` on the server, and enums from `@/lib/enums` in code that reaches the browser. `src/server/db.ts` connects through the `@prisma/adapter-pg` driver adapter. Schema uses:
 - **relationMode**: `"prisma"` (for PlanetScale compatibility)
 - **Multi-file setup**: Schemas organized by domain (user, resource, lesson-plan, category)
 
@@ -163,7 +163,7 @@ The project uses `@/` as a path alias pointing to `src/` (configured in tsconfig
 ### Database Workflow
 1. Make schema changes in `prisma/schema/*.prisma` files
 2. Run `npx prisma db push` to apply changes to database
-3. Prisma Client is auto-generated on `npm install` (postinstall hook) or `npm run build`
+3. Run `npx prisma generate` (Prisma 7's `db push` and `migrate dev` no longer do); it also runs on `npm install` (postinstall hook) and `npm run build`
 
 ### Adding New tRPC Routes
 1. Create router file in `src/server/api/routers/`
@@ -172,7 +172,7 @@ The project uses `@/` as a path alias pointing to `src/` (configured in tsconfig
 
 ### Seeding Data
 - Seed logic in `prisma/seed.ts` creates test users and loads data from `prisma/seedData.json`
-- Update seed data from production using `npx tsx prisma/updateSeedData.ts`
+- Update seed data from production using `npx tsx --env-file=.env prisma/updateSeedData.ts`
 - Session tokens for E2E tests are defined in `prisma/seedUtils.ts`
 
 ### Component Library

@@ -1,4 +1,4 @@
-import type { ResourceConfiguration, ResourceType } from "@prisma/client";
+import type { ResourceConfiguration, ResourceType } from "@/generated/prisma/client";
 
 // Kept apart from components/resource.tsx so lists and filters can use them
 // without bundling the Resource page (and its markdown renderer).

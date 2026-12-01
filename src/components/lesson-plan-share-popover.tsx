@@ -1,4 +1,3 @@
-import { type LessonPlanVisibility } from "@prisma/client";
 import { Link1Icon, Share1Icon } from "@radix-ui/react-icons";
 import { useState } from "react";
 
@@ -13,6 +12,7 @@ import {
 } from "@/components/ui/popover";
 import { RadioGroup, RadioGroupItem } from "@/components/ui/radio-group";
 import { useToast } from "@/components/ui/use-toast";
+import { type LessonPlanVisibility } from "@/generated/prisma/client";
 import { useErrorToast } from "@/hooks/use-error-toast";
 import { api } from "@/utils/api";
 

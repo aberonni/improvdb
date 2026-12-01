@@ -1,4 +1,3 @@
-import type { ResourceConfiguration, ResourceType } from "@prisma/client";
 import { Cross2Icon } from "@radix-ui/react-icons";
 import { type ReactTable, type RowData } from "@tanstack/react-table";
 
@@ -6,6 +5,7 @@ import { DataTableFacetedFilter } from "@/components/data-table/data-table-facet
 import { type DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
+import type { ResourceConfiguration, ResourceType } from "@/generated/prisma/client";
 import {
   ResourceConfigurationLabels,
   ResourceTypeLabels,

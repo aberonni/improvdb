@@ -28,10 +28,6 @@
       "allowedVersions": "<4"
     },
     {
-      "matchPackageNames": ["prisma", "@prisma/client"],
-      "allowedVersions": "<7"
-    },
-    {
       "matchPackageNames": ["eslint"],
       "allowedVersions": "<10"
     },

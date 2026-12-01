@@ -106,7 +106,7 @@ export default [
         {
           paths: [
             {
-              name: "@prisma/client",
+              name: "@/generated/prisma/client",
               message:
                 "Its values bundle Prisma into the page. Import enums from @/lib/enums; types are fine.",
               allowTypeImports: true,
@@ -124,6 +124,7 @@ export default [
   {
     ignores: [
       "node_modules/**",
+      "src/generated/**",
       ".next/**",
       "out/**",
       "build/**",

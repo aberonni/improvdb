@@ -1,6 +1,6 @@
-import type { ResourceType } from "@prisma/client";
 import type { GetStaticProps } from "next";
 
+import type { ResourceType } from "@/generated/prisma/client";
 import { prefetchSiteFooter } from "@/server/helpers/siteFooterProps";
 import { generateSSGHelper } from "@/server/helpers/ssgHelper";
 
