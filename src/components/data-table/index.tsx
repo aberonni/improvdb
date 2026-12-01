@@ -2,27 +2,25 @@
 
 import {
   type ColumnDef,
-  flexRender,
-  getCoreRowModel,
-  useReactTable,
-  type SortingState,
-  getSortedRowModel,
   type ColumnFiltersState,
-  getFilteredRowModel,
-  type VisibilityState,
-  getPaginationRowModel,
-  getFacetedRowModel,
-  getFacetedUniqueValues,
-  type RowSelectionState,
-  type Row,
-  type Updater,
+  type ColumnVisibilityState,
   functionalUpdate,
+  type Row,
+  type RowData,
+  type RowSelectionState,
+  type SortingState,
+  type Updater,
+  useTable,
 } from "@tanstack/react-table";
 import { startTransition, useEffect, useState } from "react";
 
 import { DataTablePagination } from "@/components/data-table/data-table-pagination";
 import { type DataTableSortOption } from "@/components/data-table/data-table-sort-options";
 import { DataTableToolbar } from "@/components/data-table/data-table-toolbar";
+import {
+  type DataTableFeatures,
+  dataTableFeatures,
+} from "@/components/data-table/features";
 import { Skeleton } from "@/components/ui/skeleton";
 import {
   Table,
@@ -35,20 +33,22 @@ import {
 import { cn } from "@/lib/utils";
 
 interface DataTableProps<
-  TData,
-  TValue = unknown,
+  TData extends RowData,
 > extends React.HTMLAttributes<HTMLDivElement> {
-  columns: (ColumnDef<TData, TValue> & {
-    accessorKey?: string;
-  })[];
+  /**
+   * Columns of any value type, as `createColumnHelper().columns()` returns
+   * them (TValue is invariant, so `unknown` would reject typed columns)
+   */
+  // eslint-disable-next-line @typescript-eslint/no-explicit-any
+  columns: ColumnDef<DataTableFeatures, TData, any>[];
   data?: TData[];
   usePagination?: boolean;
   filters?: string[];
   sortOptions?: DataTableSortOption[];
   isLoading: boolean;
-  hiddenColumnsByDefault?: (keyof VisibilityState)[];
-  hiddenColumnsOnMobile?: (keyof VisibilityState)[];
-  onSelectionChange?: (selectedRows: Row<TData>[]) => void;
+  hiddenColumnsByDefault?: (keyof ColumnVisibilityState)[];
+  hiddenColumnsOnMobile?: (keyof ColumnVisibilityState)[];
+  onSelectionChange?: (selectedRows: Row<DataTableFeatures, TData>[]) => void;
   /** Pass to control filters from outside (e.g. the URL) */
   columnFilters?: ColumnFiltersState;
   onColumnFiltersChange?: (filters: ColumnFiltersState) => void;
@@ -82,7 +82,7 @@ function onIdle(callback: () => void) {
   return () => clearTimeout(id);
 }
 
-export function DataTable<TData, TValue = unknown>({
+export function DataTable<TData extends RowData>({
   columns,
   data,
   usePagination = false,
@@ -99,7 +99,7 @@ export function DataTable<TData, TValue = unknown>({
   initialRowCount = Infinity,
   columnWidths,
   ...props
-}: DataTableProps<TData, TValue>) {
+}: DataTableProps<TData>) {
   const [internalSorting, setInternalSorting] = useState<SortingState>([]);
   const [internalColumnFilters, setInternalColumnFilters] =
     useState<ColumnFiltersState>([]);
@@ -117,7 +117,7 @@ export function DataTable<TData, TValue = unknown>({
     if (onColumnFiltersChange) onColumnFiltersChange(next);
     else setInternalColumnFilters(next);
   };
-  const [defaultColumnVisibility] = useState<VisibilityState>(() =>
+  const [defaultColumnVisibility] = useState<ColumnVisibilityState>(() =>
     Object.fromEntries(hiddenColumnsByDefault.map((key) => [key, false])),
   );
   const [columnVisibility, setColumnVisibility] = useState(
@@ -144,7 +144,8 @@ export function DataTable<TData, TValue = unknown>({
       ? "hidden md:table-cell"
       : undefined;
 
-  const table = useReactTable({
+  const table = useTable({
+    features: dataTableFeatures,
     data: data ?? [],
     columns,
     state: {
@@ -157,12 +158,8 @@ export function DataTable<TData, TValue = unknown>({
     onColumnVisibilityChange: setColumnVisibility,
     onSortingChange: setSorting,
     onRowSelectionChange: setRowSelection,
-    getCoreRowModel: getCoreRowModel(),
-    getFilteredRowModel: filters ? getFilteredRowModel() : undefined,
-    getPaginationRowModel: usePagination ? getPaginationRowModel() : undefined,
-    getSortedRowModel: getSortedRowModel(),
-    getFacetedRowModel: filters ? getFacetedRowModel() : undefined,
-    getFacetedUniqueValues: filters ? getFacetedUniqueValues() : undefined,
+    // Without pagination, every row is shown on one page
+    manualPagination: !usePagination,
   });
 
   /*
@@ -218,12 +215,9 @@ export function DataTable<TData, TValue = unknown>({
                         responsiveClassName(header.column.id),
                       )}
                     >
-                      {header.isPlaceholder
-                        ? null
-                        : flexRender(
-                            header.column.columnDef.header,
-                            header.getContext(),
-                          )}
+                      {header.isPlaceholder ? null : (
+                        <table.FlexRender header={header} />
+                      )}
                     </TableHead>
                   );
                 })}
@@ -266,10 +260,7 @@ export function DataTable<TData, TValue = unknown>({
                         responsiveClassName(cell.column.id),
                       )}
                     >
-                      {flexRender(
-                        cell.column.columnDef.cell,
-                        cell.getContext(),
-                      )}
+                      <table.FlexRender cell={cell} />
                     </TableCell>
                   ))}
                 </TableRow>

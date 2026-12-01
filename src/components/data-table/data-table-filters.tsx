@@ -1,4 +1,5 @@
 import { MixerHorizontalIcon } from "@radix-ui/react-icons";
+import { type RowData } from "@tanstack/react-table";
 import dynamic from "next/dynamic";
 import { useState } from "react";
 
@@ -22,7 +23,9 @@ const DataTableFiltersDrawer = dynamic(
  * screen. On mobile the hidden inline filters are then removed, so the
  * drawer's inputs are the only ones on the page.
  */
-export function DataTableFilters<TData>(props: DataTableFiltersProps<TData>) {
+export function DataTableFilters<TData extends RowData>(
+  props: DataTableFiltersProps<TData>,
+) {
   const isDesktop = useMediaQuery("(min-width: 768px)", true);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [drawerLoaded, setDrawerLoaded] = useState(false);

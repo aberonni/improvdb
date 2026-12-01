@@ -2,9 +2,10 @@
 
 import { DropdownMenuTrigger } from "@radix-ui/react-dropdown-menu";
 import { EyeOpenIcon } from "@radix-ui/react-icons";
-import { type Table } from "@tanstack/react-table";
+import { type ReactTable, type RowData } from "@tanstack/react-table";
 import { startCase } from "lodash";
 
+import { type DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -15,19 +16,19 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { useMediaQuery } from "@/hooks/use-media-query";
 
-interface DataTableViewOptionsProps<TData> {
-  table: Table<TData>;
+interface DataTableViewOptionsProps<TData extends RowData> {
+  table: ReactTable<DataTableFeatures, TData>;
   /** Columns hidden below md until the visitor picks them (see DataTable) */
   hiddenColumnsOnMobile?: string[];
 }
 
-export function DataTableViewOptions<TData>({
+export function DataTableViewOptions<TData extends RowData>({
   table,
   hiddenColumnsOnMobile = [],
 }: DataTableViewOptionsProps<TData>) {
   // Only read once the menu is open, so it never shifts the page
   const isDesktop = useMediaQuery("(min-width: 768px)");
-  const { columnVisibility } = table.getState();
+  const { columnVisibility } = table.state;
 
   const isShown = (columnId: string, isVisible: boolean) =>
     hiddenColumnsOnMobile.includes(columnId) &&

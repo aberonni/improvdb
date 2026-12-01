@@ -1,9 +1,14 @@
 "use client";
 
 import { CheckIcon, PlusCircledIcon } from "@radix-ui/react-icons";
-import { type Column } from "@tanstack/react-table";
-import * as React from "react";
+import {
+  type CellData,
+  type Column,
+  type RowData,
+} from "@tanstack/react-table";
+import type * as React from "react";
 
+import { type DataTableFeatures } from "@/components/data-table/features";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import {
@@ -23,8 +28,11 @@ import {
 import { Separator } from "@/components/ui/separator";
 import { cn } from "@/lib/utils";
 
-interface DataTableFacetedFilterProps<TData, TValue> {
-  column?: Column<TData, TValue>;
+interface DataTableFacetedFilterProps<
+  TData extends RowData,
+  TValue extends CellData,
+> {
+  column?: Column<DataTableFeatures, TData, TValue>;
   title?: string;
   options: {
     label: string;
@@ -34,7 +42,10 @@ interface DataTableFacetedFilterProps<TData, TValue> {
   disabled?: boolean;
 }
 
-export function DataTableFacetedFilter<TData, TValue>({
+export function DataTableFacetedFilter<
+  TData extends RowData,
+  TValue extends CellData,
+>({
   column,
   title,
   options,

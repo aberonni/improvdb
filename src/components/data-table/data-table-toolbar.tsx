@@ -1,6 +1,6 @@
 "use client";
 
-import { type Table } from "@tanstack/react-table";
+import { type ReactTable, type RowData } from "@tanstack/react-table";
 
 import { DataTableFilters } from "@/components/data-table/data-table-filters";
 import {
@@ -8,15 +8,16 @@ import {
   DataTableSortOptions,
 } from "@/components/data-table/data-table-sort-options";
 import { DataTableViewOptions } from "@/components/data-table/data-table-view-options";
+import { type DataTableFeatures } from "@/components/data-table/features";
 
-interface DataTableToolbarProps<TData> {
-  table: Table<TData>;
+interface DataTableToolbarProps<TData extends RowData> {
+  table: ReactTable<DataTableFeatures, TData>;
   filters: string[];
   sortOptions?: DataTableSortOption[];
   hiddenColumnsOnMobile?: string[];
 }
 
-export function DataTableToolbar<TData>({
+export function DataTableToolbar<TData extends RowData>({
   table,
   filters,
   sortOptions,

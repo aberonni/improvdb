@@ -1,4 +1,5 @@
 import { MixerHorizontalIcon } from "@radix-ui/react-icons";
+import { type RowData } from "@tanstack/react-table";
 
 import {
   DataTableFiltersContent,
@@ -15,7 +16,7 @@ import {
 } from "@/components/ui/drawer";
 
 /** The mobile filters drawer; loaded on first open (see DataTableFilters) */
-export default function DataTableFiltersDrawer<TData>({
+export default function DataTableFiltersDrawer<TData extends RowData>({
   open,
   onOpenChange,
   ...props
