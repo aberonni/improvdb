@@ -44,7 +44,7 @@
     "next-auth": "^4.24.15",
     "next-axiom": "^1.10.0",
     "next-themes": "^0.4.6",
-    "nodemailer": "^7.0.13",
+    "nodemailer": "^10.6.2",
     "radix-ui": "^1.8.1",
     "react": "19.3.1",
     "react-dom": "19.3.1",
@@ -66,7 +66,6 @@
     "@tailwindcss/typography": "^0.5.20",
     "@types/lodash": "^4.17.24",
     "@types/node": "^26.1.2",
-    "@types/nodemailer": "^8.0.1",
     "@types/react": "19.3.3",
     "@types/react-dom": "19.3.0",
     "@types/react-highlight-words": "^0.20.1",
@@ -90,7 +89,8 @@
   },
   "overrides": {
     "next-auth": {
-      "next": "16"
+      "next": "16",
+      "nodemailer": "$nodemailer"
     }
   },
   "allowScripts": {
