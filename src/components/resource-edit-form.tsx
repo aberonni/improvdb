@@ -273,7 +273,7 @@ export default function ResourceEditForm({
                         </SelectContent>
                       </Select>
                       {errors.type?.message && (
-                        <FormMessage className="!mb-2">
+                        <FormMessage className="mb-2!">
                           {errors.type?.message}
                         </FormMessage>
                       )}
@@ -286,7 +286,7 @@ export default function ResourceEditForm({
                     control={control}
                     name="configuration"
                     render={({ field }) => (
-                      <FormItem className="peer !mt-0 peer-has-[button:focus]:[&_button]:border-t-transparent">
+                      <FormItem className="peer mt-0! [&_button]:peer-has-[button:focus]:border-t-transparent">
                         <Select
                           onValueChange={field.onChange}
                           defaultValue={field.value}
@@ -316,7 +316,7 @@ export default function ResourceEditForm({
                           </SelectContent>
                         </Select>
                         {errors.configuration?.message && (
-                          <FormMessage className="!mb-2">
+                          <FormMessage className="mb-2!">
                             {errors.configuration?.message}
                           </FormMessage>
                         )}
@@ -413,7 +413,7 @@ export default function ResourceEditForm({
                             <Textarea
                               placeholder="Show Introduction (what an MC would say before the game during a show)"
                               rows={3}
-                              className="max-h-[20lh] min-h-[3lh] [field-sizing:content]"
+                              className="max-h-[20lh] min-h-[3lh] field-sizing-content"
                               {...field}
                             />
                           </FormControl>

@@ -24,10 +24,6 @@
       "addLabels": ["major-update"]
     },
     {
-      "matchPackageNames": ["tailwindcss"],
-      "allowedVersions": "<4"
-    },
-    {
       "matchPackageNames": ["eslint"],
       "allowedVersions": "<10"
     },

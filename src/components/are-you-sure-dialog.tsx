@@ -99,7 +99,7 @@ export const AreYouSureDialog = ({
           <AlertDialogDescription className="whitespace-pre-line">
             {description}
           </AlertDialogDescription>
-          <div className="!mt-6 flex items-center justify-center space-x-2 sm:justify-start">
+          <div className="mt-6! flex items-center justify-center space-x-2 sm:justify-start">
             <Checkbox
               id="dontAskAgain"
               checked={dontAskAgain}

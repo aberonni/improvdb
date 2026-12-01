@@ -29,7 +29,7 @@ const MyApp: AppType<{ session: Session | null }> = ({
       </Head>
       <style jsx global>{`
         :root {
-          --font-sans: ${fontSans.variable};
+          --next-font-sans: ${fontSans.variable};
         }
       `}</style>
       <ThemeProvider attribute="class" defaultTheme="system" enableSystem>

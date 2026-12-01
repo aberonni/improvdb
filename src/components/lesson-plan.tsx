@@ -72,11 +72,11 @@ function LessonPlanInfoBox({
   return (
     <div
       className={cn(
-        "flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4 shadow",
+        "flex flex-row items-center space-x-3 space-y-0 rounded-md border p-4 shadow-sm",
         className,
       )}
     >
-      <div className="flex-grow">
+      <div className="grow">
         <Label>{title}</Label>
         <p className="text-[0.8rem] text-muted-foreground">{description}</p>
       </div>
@@ -155,7 +155,7 @@ export function SingleLessonPlanComponent({
             <TableRow className="border-none">
               <TableHead
                 colSpan={lessonPlan.useDuration ? 3 : 2}
-                className="sticky top-0 bg-background p-0 text-lg shadow-sm print:relative"
+                className="sticky top-0 bg-background p-0 text-lg shadow-xs print:relative"
               >
                 <span className="block p-2">
                   {section.title ?? `Section ${sectionIndex + 1}`}

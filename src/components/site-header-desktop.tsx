@@ -48,7 +48,7 @@ export const SiteHeaderDesktop = ({
   return (
     <>
       <div className="hidden items-center md:flex">
-        <div className="mr-6 flex-shrink-0">
+        <div className="mr-6 shrink-0">
           <Logo />
         </div>
         <div>

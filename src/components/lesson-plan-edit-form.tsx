@@ -149,7 +149,7 @@ const SectionItems = ({
                               supported, otherwise fits three digits */}
                           <input
                             placeholder="0"
-                            className="w-[3ch] min-w-[1ch] max-w-[6ch] border-none bg-transparent p-0 outline-none [field-sizing:content] focus-within:!ring-0 supports-[field-sizing:content]:w-auto"
+                            className="w-[3ch] min-w-[1ch] max-w-[6ch] border-none bg-transparent p-0 outline-hidden field-sizing-content focus-within:ring-0! supports-[field-sizing:content]:w-auto"
                             type="number"
                             {...field}
                             {...register(
@@ -222,7 +222,7 @@ const SectionItems = ({
                     <Textarea
                       {...field}
                       rows={4}
-                      className="mt-2 max-h-[20lh] min-h-[4lh] border-none bg-transparent p-0 shadow-none outline-none [field-sizing:content] focus-within:!ring-0"
+                      className="mt-2 max-h-[20lh] min-h-[4lh] border-none bg-transparent p-0 shadow-none outline-hidden field-sizing-content focus-within:ring-0!"
                       placeholder={"Item text (optional)..."}
                     />
                   </FormControl>
@@ -279,7 +279,7 @@ const SectionItems = ({
         {durationEnabled && <TableCell></TableCell>}
         <TableCell
           colSpan={durationEnabled ? 2 : 3}
-          className={cn(durationEnabled ? "!p-0" : "!p-0 !pl-4")}
+          className={cn(durationEnabled ? "p-0!" : "p-0! pl-4!")}
         >
           <Button
             type="button"
@@ -557,7 +557,7 @@ export default function LessonPlanEditForm({
                                             placeholder={`Section ${
                                               sectionIndex + 1
                                             } title (eg. Warm ups, Exercises, Main Activities, Games etc.)`}
-                                            className="w-full !border-none p-2 text-lg !shadow-none !outline-none focus-within:!ring-0"
+                                            className="w-full border-none! p-2 text-lg shadow-none! outline-hidden! focus-within:ring-0!"
                                             {...field}
                                           />
                                         </FormControl>
