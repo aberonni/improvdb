@@ -1,6 +1,7 @@
-import { PrismaClient, UserRole } from "@prisma/client";
 import { afterAll, beforeAll, beforeEach, describe, expect, it } from "vitest";
 
+import { UserRole } from "@/generated/prisma/client";
+import { db } from "@/server/db";
 import { type Email, inMemoryMailer } from "@/server/mailer";
 import {
   type Actor,
@@ -16,7 +17,6 @@ import { inMemoryRevalidator } from "@/server/revalidator";
  * creates is prefixed with RUN and deleted afterwards, so it can share the
  * database with the E2E suite.
  */
-const db = new PrismaClient();
 const RUN = `it-${Date.now()}`;
 
 let mailer: ReturnType<typeof inMemoryMailer>;

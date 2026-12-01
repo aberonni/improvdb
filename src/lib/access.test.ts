@@ -1,6 +1,6 @@
-import { LessonPlanVisibility, UserRole } from "@prisma/client";
 import { describe, expect, it } from "vitest";
 
+import { LessonPlanVisibility, UserRole } from "@/generated/prisma/client";
 import {
   canEditLessonPlan,
   canViewLessonPlan,

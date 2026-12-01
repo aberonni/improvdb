@@ -45,3 +45,6 @@ yarn-error.log*
 /playwright/.cache/
 .env*
 .lighthouseci
+
+# prisma generate
+/src/generated/

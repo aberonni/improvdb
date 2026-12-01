@@ -1,6 +1,6 @@
-import { type PrismaClient, type UserRole } from "@prisma/client";
 import { TRPCError } from "@trpc/server";
 
+import { type PrismaClient, type UserRole } from "@/generated/prisma/client";
 import { isAdmin } from "@/lib/access";
 import { ResourceState, stateOf } from "@/lib/resource-state";
 import { type Mailer } from "@/server/mailer";

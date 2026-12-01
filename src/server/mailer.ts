@@ -1,9 +1,9 @@
-import { type PrismaClient, UserRole } from "@prisma/client";
 import * as Sentry from "@sentry/nextjs";
 import nodemailer from "nodemailer";
 import type SMTPTransport from "nodemailer/lib/smtp-transport";
 
 import { env } from "@/env";
+import { type PrismaClient, UserRole } from "@/generated/prisma/client";
 
 export type Recipient = string | { name: string; address: string };
 

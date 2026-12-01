@@ -1,5 +1,4 @@
-import { type ResourceType } from "@prisma/client";
-
+import { type ResourceType } from "@/generated/prisma/client";
 import { categoryLandingPath, TYPE_LANDING_PAGES } from "@/lib/catalogue";
 
 /** What decides which statically generated pages show a Resource */

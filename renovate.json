@@ -24,10 +24,6 @@
       "addLabels": ["major-update"]
     },
     {
-      "matchPackageNames": ["prisma", "@prisma/client"],
-      "allowedVersions": "<7"
-    },
-    {
       "matchPackageNames": ["eslint"],
       "allowedVersions": "<10"
     },

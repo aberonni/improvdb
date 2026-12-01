@@ -18,17 +18,19 @@ else
 fi
 
 echo "Checking for pending migrations..."
-# Uses the database as its shadow database, which wipes it, so it runs first
-npx prisma migrate diff \
+# Uses the database as its shadow database, which wipes it, so it runs first.
+# Prisma 7 refuses a shadow database equal to the main one, and this diff
+# doesn't need the main one, so it's left unset.
+shadow_url="$DATABASE_URL"
+DATABASE_URL="" SHADOW_DATABASE_URL="$shadow_url" npx prisma migrate diff \
   --from-migrations ./prisma/schema/migrations \
-  --to-schema-datamodel ./prisma/schema \
-  --exit-code \
-  --shadow-database-url="$DATABASE_URL"
+  --to-schema ./prisma/schema \
+  --exit-code
 
 # Build the database from migrations, as production does, so this also proves
 # they apply cleanly. `npm run build` below runs `migrate deploy`, which
 # refuses a database it didn't create.
-npx prisma migrate reset --force --skip-seed
+npx prisma migrate reset --force
 echo "Seeding database..."
 npx prisma db seed
 
