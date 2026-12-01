@@ -1,6 +1,23 @@
+import { readFileSync } from "node:fs";
+
 import { test, expect } from "@playwright/test";
 
 import { expectToMatchLightAndDarkThemesScreenshot } from "@/../tests/utils";
+
+const seedData = JSON.parse(readFileSync("prisma/seedData.json", "utf8")) as {
+  resources: {
+    title: string;
+    published: boolean;
+    editProposalOriginalResourceId: string | null;
+    createdAt: string;
+  }[];
+};
+
+/** Titles of the seeded Catalogue Resources, newest first */
+const newestSeededTitles = seedData.resources
+  .filter((r) => r.published && !r.editProposalOriginalResourceId)
+  .sort((a, b) => b.createdAt.localeCompare(a.createdAt))
+  .map((r) => r.title);
 
 test("looks good", async ({ page, isMobile }) => {
   // Six full-page screenshots: more than the default timeout allows when
@@ -92,6 +109,13 @@ test("sorts by newest", async ({ page }) => {
 
   await expect(page.getByRole("button", { name: "Newest" })).toBeVisible();
   await expect(titles).not.toHaveText(alphabetical);
+  // By creation date, newest first. Tests only add unpublished Resources
+  // before this runs, so the seeded ones are the whole Catalogue. Titles are
+  // the second column (after Favourite); other cells hold badge links.
+  const titleLinks = list.locator("tbody tr td:nth-child(2) a");
+  expect((await titleLinks.allTextContents()).slice(0, 10)).toEqual(
+    newestSeededTitles.slice(0, 10),
+  );
 
   await page.getByRole("button", { name: "Newest" }).click();
   await page.getByRole("menuitemradio", { name: "A–Z" }).click();
