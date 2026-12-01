@@ -35,8 +35,6 @@ const PAGE_ASSERTIONS = {
   // Resource page's chunks (~42 KB) that Next.js prefetches for the visible
   // rows land within some runs and not others. Page weight up to ~600 KB.
   "resource-summary:script:size": max(350 * KB),
-  // CSS was ~13 KB on Tailwind v3 and ~16 KB on v4, whose utilities are
-  // more verbose (color-mix fallbacks, calc(var(--spacing) * n)).
   "resource-summary:stylesheet:size": max(18 * KB),
   "resource-summary:font:size": max(55 * KB),
   "total-byte-weight": max(660 * KB),
