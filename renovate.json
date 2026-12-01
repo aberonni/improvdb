@@ -28,6 +28,7 @@
       "allowedVersions": "<8"
     },
     {
+      "description": "typescript-eslint supports TypeScript <6.1 only (its `typescript` peer dependency). Remove this rule once a typescript-eslint release accepts TypeScript 7, tracked in https://github.com/typescript-eslint/typescript-eslint/issues/10940.",
       "matchPackageNames": ["typescript"],
       "allowedVersions": "<7"
     },
