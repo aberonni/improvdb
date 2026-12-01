@@ -176,7 +176,20 @@ The project uses `@/` as a path alias pointing to `src/` (configured in tsconfig
 - Session tokens for E2E tests are defined in `prisma/seedUtils.ts`
 
 ### Component Library
-UI components are from shadcn/ui and located in `src/components/ui/`. These are copied into the project (not installed as dependencies) and can be customized.
+UI components are from shadcn/ui (`components.json`: new-york style, Tailwind v4, `radix-ui` and `lucide-react`).
+
+- **`src/components/ui/` is vendored.** Change it only through the shadcn CLI (`npx shadcn@latest add <name> --overwrite`), then reapply the local customizations below and run only `eslint --fix` on these files, so they keep diffing cleanly against upstream. A PreToolUse hook in `.claude/settings.json` blocks Edit/Write there. Style app usages through `className` instead, and record any deliberate change to a ui file here.
+- **`src/components/data-table/` is app code.** It started from shadcn's example table and can be edited freely.
+
+Local customizations to reapply after a CLI update:
+- Every file imports `cn` from `@/lib/utils`, not from the `cn` npm package the registry uses.
+- `alert.tsx`: the `warning` variant (written like `destructive`).
+- `form.tsx`: `FormDescription` and `FormMessage` have `pl-1`.
+- `dialog.tsx`: `DialogHeader` uses `gap-2.5` (upstream `gap-2`).
+- `table.tsx`: `TableCell` has no `whitespace-nowrap`, so long titles wrap on mobile instead of scrolling the table sideways.
+- `toast.tsx`, `toaster.tsx` and `use-toast.ts` are the old shadcn toast: the CLI only offers sonner for Radix projects. `icons.tsx` is local.
+
+Icons inside `Button`, `buttonVariants` and menu items need no margin: the components set the gap and the default icon size (use `size-*` to override it).
 
 ## Coding Preferences
 

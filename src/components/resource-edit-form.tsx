@@ -337,9 +337,9 @@ export default function ResourceEditForm({
                   >
                     Optional Fields{" "}
                     {optionalFieldsOpen ? (
-                      <ChevronDownIcon className="ml-2 h-4 w-4" />
+                      <ChevronDownIcon className="h-4 w-4" />
                     ) : (
-                      <PlusIcon className="ml-2 h-4 w-4" />
+                      <PlusIcon className="h-4 w-4" />
                     )}
                   </CollapsibleTrigger>
                   <CollapsibleContent className="flex flex-col space-y-4">

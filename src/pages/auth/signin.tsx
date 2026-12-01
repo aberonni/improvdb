@@ -68,7 +68,7 @@ function UserAuthForm({ className, ...props }: UserAuthFormProps) {
           </div>
           <Button disabled={isLoading || !email}>
             {isLoading && (
-              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+              <Icons.spinner className="h-4 w-4 animate-spin" />
             )}
             Sign In with Email
           </Button>
@@ -95,9 +95,9 @@ function UserAuthForm({ className, ...props }: UserAuthFormProps) {
         }}
       >
         {isLoading ? (
-          <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+          <Icons.spinner className="h-4 w-4 animate-spin" />
         ) : (
-          <Icons.google className="mr-2 h-4 w-4" />
+          <Icons.google className="h-4 w-4" />
         )}{" "}
         Google
       </Button>

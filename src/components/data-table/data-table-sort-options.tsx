@@ -43,7 +43,7 @@ export function DataTableSortOptions<TData extends RowData>({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="flex h-8">
-          <CaretSortIcon className="mr-2 h-4 w-4" />
+          <CaretSortIcon className="h-4 w-4" />
           {current?.label ?? "Sort"}
         </Button>
       </DropdownMenuTrigger>

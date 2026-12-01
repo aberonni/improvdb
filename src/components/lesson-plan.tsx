@@ -77,7 +77,7 @@ function LessonPlanInfoBox({
       )}
     >
       <div className="grow">
-        <Label>{title}</Label>
+        <Label className="inline">{title}</Label>
         <p className="text-[0.8rem] text-muted-foreground">{description}</p>
       </div>
     </div>

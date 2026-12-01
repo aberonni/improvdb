@@ -54,7 +54,7 @@ export const LessonPlanSharePopover = ({
     <Popover modal>
       <PopoverTrigger asChild>
         <Button>
-          <Share1Icon className="mr-2 h-4 w-4" />
+          <Share1Icon className="h-4 w-4" />
           Share
         </Button>
       </PopoverTrigger>
@@ -95,7 +95,7 @@ export const LessonPlanSharePopover = ({
             }
           >
             {isUpdatingVisibility && (
-              <Icons.spinner className="mr-2 h-4 w-4 animate-spin" />
+              <Icons.spinner className="h-4 w-4 animate-spin" />
             )}
             Update Visiblity
           </Button>
@@ -104,7 +104,7 @@ export const LessonPlanSharePopover = ({
             variant="outline"
             onClick={copyLinkToClipboard}
           >
-            <Link1Icon className="mr-2 h-4 w-4" /> Copy Link
+            <Link1Icon className="h-4 w-4" /> Copy Link
           </Button>
         </div>
       </PopoverContent>

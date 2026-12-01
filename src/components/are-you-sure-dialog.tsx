@@ -31,7 +31,7 @@ const CommonButton = ({
   <Button disabled={isSaving} type="button" onClick={onClick}>
     {isSaving ? (
       <>
-        <Icons.spinner className="mr-2 h-4 w-4 animate-spin" /> Saving...
+        <Icons.spinner className="h-4 w-4 animate-spin" /> Saving...
       </>
     ) : (
       "Save"
