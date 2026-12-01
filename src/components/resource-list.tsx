@@ -10,11 +10,11 @@ import {
 } from "@tanstack/react-table";
 import type { UseTRPCQueryResult } from "@trpc/react-query/shared";
 
-
 import { DataTable } from "@/components/data-table";
 import { DataTableColumnHeader } from "@/components/data-table/data-table-column-header";
 import { type DataTableSortOption } from "@/components/data-table/data-table-sort-options";
 import { TitleCellContent } from "@/components/data-table/data-table-title-cell-content";
+import { type DataTableFeatures } from "@/components/data-table/features";
 import Link from "@/components/link";
 import {
   ListFavouriteButton,
@@ -44,7 +44,10 @@ type CategoriesInResource = ResourceListRow["categories"];
 
 type SingleResourceType = ResourceListRow;
 
-const columnHelper = createColumnHelper<SingleResourceType>();
+const columnHelper = createColumnHelper<
+  DataTableFeatures,
+  SingleResourceType
+>();
 
 function getColumns({
   showPublishedStatus,
@@ -81,14 +84,14 @@ function getColumns({
         ) : (
           ResourceTypeLabels[props.getValue()]
         ),
-      filterFn: "arrIncludesSome",
+      filterFn: "arrHas",
     }),
     columnHelper.accessor("configuration", {
       header: ({ column }) => (
         <DataTableColumnHeader column={column} title={column.id} />
       ),
       cell: (props) => ResourceConfigurationLabels[props.getValue()],
-      filterFn: "arrIncludesSome",
+      filterFn: "arrHas",
     }),
     columnHelper.accessor("categories", {
       header: ({ column }) => (
@@ -139,10 +142,10 @@ function getColumns({
     }),
     // Never shown; only here so the Catalogue can sort by "Newest"
     columnHelper.accessor("createdAt", {
-      sortingFn: "datetime",
+      sortFn: "datetime",
       enableHiding: false,
     }),
-  ] as Array<ColumnDef<SingleResourceType, unknown>>;
+  ] as Array<ColumnDef<DataTableFeatures, SingleResourceType, unknown>>;
 
   if (showPublishedStatus) {
     columns.push(
@@ -164,7 +167,7 @@ function getColumns({
             </Badge>
           );
         },
-      }) as ColumnDef<SingleResourceType, unknown>,
+      }) as ColumnDef<DataTableFeatures, SingleResourceType, unknown>,
     );
   }
 
@@ -182,7 +185,7 @@ function getColumns({
             </Badge>
           );
         },
-      }) as ColumnDef<SingleResourceType, unknown>,
+      }) as ColumnDef<DataTableFeatures, SingleResourceType, unknown>,
     );
   }
 
@@ -196,13 +199,13 @@ function getColumns({
             className="ml-2"
           />
         ),
-        cell: ({ getValue, column: { getFilterValue } }) => (
+        cell: ({ getValue, column }) => (
           <TitleCellContent
             title={getValue()}
-            filter={getFilterValue() as string}
+            filter={column.getFilterValue() as string}
           />
         ),
-      }) as ColumnDef<SingleResourceType, unknown>,
+      }) as ColumnDef<DataTableFeatures, SingleResourceType, unknown>,
     );
 
     columns.unshift(
@@ -241,18 +244,18 @@ function getColumns({
             className="ml-2"
           />
         ),
-        cell: ({ getValue, row, column: { getFilterValue } }) => (
+        cell: ({ getValue, row, column }) => (
           <Link
             href={`/resource/${row.original.id}`}
             className="ml-2 inline-block hover:underline"
           >
             <TitleCellContent
               title={getValue()}
-              filter={getFilterValue() as string}
+              filter={column.getFilterValue() as string}
             />
           </Link>
         ),
-      }) as ColumnDef<SingleResourceType, unknown>,
+      }) as ColumnDef<DataTableFeatures, SingleResourceType, unknown>,
     );
 
     if (showFavourites) {
@@ -323,7 +326,9 @@ export const ResourceList = ({
   showPublishedStatus?: boolean;
   showEditProposals?: boolean;
   showFavourites?: boolean;
-  onSelectionChange?: (selectedRows: Row<ResourceListRow>[]) => void;
+  onSelectionChange?: (
+    selectedRows: Row<DataTableFeatures, ResourceListRow>[],
+  ) => void;
 }) => {
   const { data, isLoading } = queryResult;
 

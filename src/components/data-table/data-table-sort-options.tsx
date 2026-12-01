@@ -1,9 +1,14 @@
 "use client";
 
 import { CaretSortIcon } from "@radix-ui/react-icons";
-import { type SortingState, type Table } from "@tanstack/react-table";
+import {
+  type ReactTable,
+  type RowData,
+  type SortingState,
+} from "@tanstack/react-table";
 import { isEqual } from "lodash";
 
+import { type DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -20,16 +25,16 @@ export type DataTableSortOption = {
   sorting: SortingState;
 };
 
-interface DataTableSortOptionsProps<TData> {
-  table: Table<TData>;
+interface DataTableSortOptionsProps<TData extends RowData> {
+  table: ReactTable<DataTableFeatures, TData>;
   sortOptions: DataTableSortOption[];
 }
 
-export function DataTableSortOptions<TData>({
+export function DataTableSortOptions<TData extends RowData>({
   table,
   sortOptions,
 }: DataTableSortOptionsProps<TData>) {
-  const sorting = table.getState().sorting;
+  const sorting = table.state.sorting;
   const current = sortOptions.find((option) =>
     isEqual(option.sorting, sorting),
   );

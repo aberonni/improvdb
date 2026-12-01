@@ -40,3 +40,24 @@ for (const column of ["Configuration", "Categories"]) {
     if (isMobile) await expect(cell).toBeVisible();
   });
 }
+
+test("hides a column from its header and shows it again from the View menu", async ({
+  page,
+}) => {
+  await page.goto("/");
+  const list = page.getByTestId("resource-list");
+  await expect(list).toHaveAttribute("data-loaded", "true");
+
+  const header = list.getByRole("columnheader", { name: /type/i });
+  await expect(header).toBeVisible();
+
+  await header.getByRole("button").click();
+  await page.getByRole("menuitem", { name: "Hide" }).click();
+  await expect(header).toHaveCount(0);
+
+  await page.getByRole("button", { name: "View" }).click();
+  const checkbox = page.getByRole("menuitemcheckbox", { name: "Type" });
+  await expect(checkbox).toHaveAttribute("aria-checked", "false");
+  await checkbox.click();
+  await expect(header).toBeVisible();
+});

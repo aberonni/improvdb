@@ -1,8 +1,9 @@
 import type { ResourceConfiguration, ResourceType } from "@prisma/client";
 import { Cross2Icon } from "@radix-ui/react-icons";
-import { type Table } from "@tanstack/react-table";
+import { type ReactTable, type RowData } from "@tanstack/react-table";
 
 import { DataTableFacetedFilter } from "@/components/data-table/data-table-faceted-filter";
+import { type DataTableFeatures } from "@/components/data-table/features";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -12,18 +13,18 @@ import {
 import { cn } from "@/lib/utils";
 import { api, PRE_BUILT_STALE_TIME } from "@/utils/api";
 
-export interface DataTableFiltersProps<TData> {
-  table: Table<TData>;
+export interface DataTableFiltersProps<TData extends RowData> {
+  table: ReactTable<DataTableFeatures, TData>;
   filters: string[];
 }
 
 /** The filter inputs, inline on desktop and in a drawer on mobile */
-export function DataTableFiltersContent<TData>({
+export function DataTableFiltersContent<TData extends RowData>({
   table,
   className,
   filters,
 }: DataTableFiltersProps<TData> & { className?: string }) {
-  const isFiltered = table.getState().columnFilters.length > 0;
+  const isFiltered = table.state.columnFilters.length > 0;
   const { data: categories, isLoading: isLoadingCategories } =
     api.category.getAll.useQuery(undefined, {
       staleTime: PRE_BUILT_STALE_TIME,
