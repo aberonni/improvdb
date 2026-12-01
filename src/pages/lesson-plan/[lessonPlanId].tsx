@@ -55,7 +55,7 @@ const AdminToolbar = ({
     <div className="mt-4 flex w-full flex-col items-stretch gap-2 py-2 md:flex-row md:items-center md:rounded-md md:bg-accent md:px-4 print:hidden">
       <div className="shrink-0 space-y-2 md:order-1 md:space-x-2 md:space-y-0 *:w-full md:*:w-auto">
         <Button onClick={() => window.print()}>
-          <DownloadIcon className="mr-2 h-4 w-4" />
+          <DownloadIcon className="h-4 w-4" />
           Print / Download
         </Button>
         {isOwner && (
@@ -64,7 +64,7 @@ const AdminToolbar = ({
               href={`/lesson-plan/${lessonPlan.id}/edit`}
               className={buttonVariants({ variant: "default" })}
             >
-              <Pencil2Icon className="mr-2 h-4 w-4" />
+              <Pencil2Icon className="h-4 w-4" />
               Edit
             </Link>
             <LessonPlanSharePopover
@@ -76,7 +76,7 @@ const AdminToolbar = ({
               disabled={isDeletingLessonPlan}
               variant="destructive"
             >
-              <TrashIcon className="mr-2 h-4 w-4" />
+              <TrashIcon className="h-4 w-4" />
               Delete
             </Button>
           </>
@@ -85,6 +85,7 @@ const AdminToolbar = ({
       <div className="mt-4 flex w-full items-center rounded-md bg-accent p-4 md:mt-0 md:p-0">
         <Checkbox
           id="showAllResourceDescriptions"
+          className="border-primary"
           checked={showAllResourceDescriptions}
           onCheckedChange={(e) =>
             setShowAllResourceDescriptions(Boolean(e.valueOf()))

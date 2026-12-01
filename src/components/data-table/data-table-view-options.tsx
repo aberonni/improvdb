@@ -40,7 +40,7 @@ export function DataTableViewOptions<TData extends RowData>({
     <DropdownMenu>
       <DropdownMenuTrigger asChild>
         <Button variant="outline" size="sm" className="ml-auto flex h-8">
-          <EyeOpenIcon className="mr-2 h-4 w-4" />
+          <EyeOpenIcon className="h-4 w-4" />
           View
         </Button>
       </DropdownMenuTrigger>

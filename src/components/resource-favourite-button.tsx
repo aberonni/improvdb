@@ -1,8 +1,8 @@
 import { HeartFilledIcon, HeartIcon } from "@radix-ui/react-icons";
 import { useSession } from "next-auth/react";
-import { useMemo } from "react";
+import { type ComponentProps, useMemo } from "react";
 
-import { Button, type ButtonProps } from "@/components/ui/button";
+import { Button } from "@/components/ui/button";
 import { useToast } from "@/components/ui/use-toast";
 import { useErrorToast } from "@/hooks/use-error-toast";
 import { cn } from "@/lib/utils";
@@ -76,7 +76,7 @@ export const ResourceFavouriteButton = ({
   resourceId: string;
   favouriteCount?: number;
   showLabel?: boolean;
-} & ButtonProps) => {
+} & ComponentProps<typeof Button>) => {
   const favourites = useFavourites();
   const isFavourite = favourites.isFavourite(resourceId);
   const label = favouriteLabel(isFavourite);

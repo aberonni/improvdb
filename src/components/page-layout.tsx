@@ -48,7 +48,7 @@ export const PageLayout = ({
                 onClick={() => router.back()}
                 className="h-auto self-baseline py-0 text-sm text-background print:hidden"
               >
-                <ArrowLeftIcon className="mr-1 h-4 w-4" />
+                <ArrowLeftIcon className="h-4 w-4" />
                 Back
               </Button>
             )}

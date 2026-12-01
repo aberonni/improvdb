@@ -64,7 +64,7 @@ export function DataTableFacetedFilter<
           disabled={disabled}
           data-testid={`filter-${title?.toLowerCase()}`}
         >
-          <PlusCircledIcon className="mr-2 h-4 w-4" />
+          <PlusCircledIcon className="h-4 w-4" />
           {title}
           {selectedValues?.size > 0 && (
             <>

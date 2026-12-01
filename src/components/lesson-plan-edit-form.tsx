@@ -291,7 +291,7 @@ const SectionItems = ({
             variant="link"
             className="w-full justify-start px-0 text-muted-foreground hover:text-primary"
           >
-            <PlusIcon className="mr-2 h-4 w-4" />
+            <PlusIcon className="h-4 w-4" />
             Add Item to Section
           </Button>
         </TableCell>
@@ -663,7 +663,7 @@ export default function LessonPlanEditForm({
                 }}
                 variant="outline"
               >
-                <PlusIcon className="mr-2 h-4 w-4" />
+                <PlusIcon className="h-4 w-4" />
                 Add Section
               </Button>
               <Button

@@ -43,7 +43,7 @@ export function DataTableFilters<TData extends RowData>(
           setDrawerOpen(true);
         }}
       >
-        <MixerHorizontalIcon className="mr-2 h-4 w-4" /> Filters
+        <MixerHorizontalIcon className="h-4 w-4" /> Filters
       </Button>
       {drawerLoaded && (
         <DataTableFiltersDrawer
