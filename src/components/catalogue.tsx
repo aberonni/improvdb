@@ -36,7 +36,7 @@ export function Catalogue({
 }) {
   return (
     <div className="relative">
-      <div className="[.catalogue-pending_&]:invisible">
+      <div className="in-[.catalogue-pending]:invisible">
         <ResourceList
           queryResult={queryResult}
           useFilters
@@ -54,7 +54,7 @@ export function Catalogue({
       <div
         aria-hidden
         data-testid="catalogue-pending"
-        className="absolute inset-x-0 top-0 hidden space-y-4 [.catalogue-pending_&]:block"
+        className="absolute inset-x-0 top-0 hidden space-y-4 in-[.catalogue-pending]:block"
       >
         <Skeleton className="h-9 w-full max-w-md" />
         {Array.from({ length: 8 }).map((_, i) => (

@@ -36,7 +36,7 @@ export default function DataTableFiltersDrawer<TData extends RowData>({
           </DrawerHeader>
           <DataTableFiltersContent
             {...props}
-            className="flex-col items-stretch space-x-0 space-y-2 p-4 [&>*]:w-full"
+            className="flex-col items-stretch space-x-0 space-y-2 p-4 *:w-full"
           />
           <DrawerFooter className="pt-4">
             <DrawerClose asChild>

@@ -60,7 +60,7 @@ export function ListFavouriteButton({ resourceId }: { resourceId: string }) {
       title={favouriteLabel(isFavourite)}
       onClick={() => favourites.toggle(resourceId)}
       disabled={favourites.isDisabled(resourceId)}
-      className="group -mr-4 inline-flex h-full items-center rounded-md px-2 focus-visible:outline-none focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
+      className="group -mr-4 inline-flex h-full items-center rounded-md px-2 focus-visible:outline-hidden focus-visible:ring-1 focus-visible:ring-ring disabled:opacity-50"
       data-testid="resource-favourite-button"
     >
       <svg

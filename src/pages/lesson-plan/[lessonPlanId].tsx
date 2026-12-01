@@ -53,7 +53,7 @@ const AdminToolbar = ({
 
   return (
     <div className="mt-4 flex w-full flex-col items-stretch gap-2 py-2 md:flex-row md:items-center md:rounded-md md:bg-accent md:px-4 print:hidden">
-      <div className="shrink-0 space-y-2 md:order-1 md:space-x-2 md:space-y-0 [&>*]:w-full [&>*]:md:w-auto">
+      <div className="shrink-0 space-y-2 md:order-1 md:space-x-2 md:space-y-0 *:w-full md:*:w-auto">
         <Button onClick={() => window.print()}>
           <DownloadIcon className="mr-2 h-4 w-4" />
           Print / Download
@@ -145,7 +145,7 @@ export const SingleLessonPlanPage: NextPage<{ lessonPlanId: string }> = ({
               {LessonPlanVisibilityLabels[lessonPlan.visibility].label}
             </Badge>
             <span>{lessonPlan.title}</span>
-            <span className="mt-1 block text-sm font-normal tracking-normal">
+            <span className="block text-sm font-normal tracking-normal">
               Created by: {creator}
             </span>
           </div>

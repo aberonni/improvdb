@@ -12,8 +12,8 @@ import CreatableSelect from "react-select/creatable";
 import { Button } from "@/components/ui/button";
 
 const controlStyles = {
-  base: "flex min-h-9 w-full rounded-md border border-input bg-transparent text-sm shadow-sm transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-  focus: "outline-none ring-1 ring-ring",
+  base: "flex min-h-9 w-full rounded-md border border-input bg-transparent text-sm shadow-xs transition-colors disabled:cursor-not-allowed disabled:opacity-50",
+  focus: "outline-hidden ring-1 ring-ring",
 };
 const placeholderStyles = "px-3 py-1 text-muted-foreground";
 const selectInputStyles = "px-3 py-1 cursor-text";
@@ -33,7 +33,7 @@ const dropdownIndicatorStyles =
 const menuStyles = "p-1 mt-2 border border-accent bg-background rounded-lg";
 const groupHeadingStyles = "ml-3 mt-2 mb-1 text-muted-foreground text-sm";
 const optionStyles = {
-  base: "hover:cursor-pointer px-3 py-2 rounded-md !text-sm",
+  base: "hover:cursor-pointer px-3 py-2 rounded-md text-sm!",
   focus: "bg-accent",
   selected:
     "after:content-['✔'] after:ml-2 after:text-green-500 text-muted-foreground",
