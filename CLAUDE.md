@@ -130,7 +130,8 @@ All tRPC routers are combined in `src/server/api/root.ts` and exposed at `/api/t
 
 ### Environment Variables
 Environment variables are validated using `@t3-oss/env-nextjs` in `src/env.js`. Required variables (see `.env.example`):
-- `DATABASE_URL`: PostgreSQL connection string
+- `DATABASE_URL`: PostgreSQL connection string, direct (not pooled): Prisma's CLI uses it, including `migrate deploy` in the build
+- `DATABASE_URL_POOLED` (optional): pooled connection string for the app's queries, falling back to `DATABASE_URL`
 - `NEXTAUTH_SECRET`, `NEXTAUTH_URL`: NextAuth configuration
 - `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`: Google OAuth credentials
 - `EMAIL_SERVER_*`, `EMAIL_FROM`: SMTP server for every email (magic links and notifications, see `src/server/mailer.ts`)
@@ -145,7 +146,7 @@ The schema is split across multiple files in `prisma/schema/`. The main `index.p
 E2E tests use Playwright and run in Docker to ensure consistent screenshot comparisons across environments. `scripts/prepare-app.sh` installs deps (skipped when `node_modules` matches the lockfile), checks for pending migrations, builds the database from migrations, seeds, and runs `npm run build`. `scripts/e2e.sh` runs it and then Playwright, whose `webServer` config serves the build with `npm run start` (or the dev server when `CI` is unset). `scripts/lighthouse.sh` runs it and then Lighthouse CI on mobile and desktop, failing when a page breaks the budgets in `lighthouserc.cjs`. Locally both run through `scripts/in-docker.sh` (`docker-compose.test.yml`); in CI, `e2e-tests.yml` and `lighthouse.yml` run them as parallel jobs through the reusable `app-job.yml` workflow. Tests run on desktop Chromium and mobile WebKit with 4 workers, so they must not depend on each other's data. Specs in `tests/http/` check only what the server sends (headers, meta tags, generated images) and run on Chromium only. Specs that publish Resources go in `tests/publishing/`: published Resources appear in the Catalogue, so these run on Chromium only, one at a time, after every other spec has taken its screenshots.
 
 ### Dependency updates
-Renovate (`renovate.json`) opens grouped non-major PRs and one PR per major, and auto-merges them when CI is green. Use the `/fix-deps` skill to fix a failing update branch locally.
+Renovate (`renovate.json`) opens grouped non-major PRs and one PR per major, and auto-merges them when CI is green. Vercel builds no preview for Renovate branches (`vercel.json`), so they create no preview database. Use the `/fix-deps` skill to fix a failing update branch locally.
 
 Tests include visual regression testing with snapshots stored in `tests/` directory.
 
