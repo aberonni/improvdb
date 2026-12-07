@@ -9,7 +9,7 @@ import {
 import { LISTING_REVALIDATE_SECONDS } from "@/server/helpers/landingPageProps";
 import { prefetchSiteFooter } from "@/server/helpers/siteFooterProps";
 import { generateSSGHelper } from "@/server/helpers/ssgHelper";
-import { api } from "@/utils/api";
+import { api, PRE_BUILT_STALE_TIME } from "@/utils/api";
 
 function paragraphs(text: string | null | undefined) {
   return (text ?? "")
@@ -19,7 +19,10 @@ function paragraphs(text: string | null | undefined) {
 }
 
 export default function CategoryPage({ id }: { id: string }) {
-  const { data: category } = api.category.getById.useQuery({ id });
+  const { data: category } = api.category.getById.useQuery(
+    { id },
+    { staleTime: PRE_BUILT_STALE_TIME },
+  );
 
   if (!category) return null;
 

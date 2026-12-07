@@ -235,6 +235,10 @@ test.describe("Robots.txt", () => {
     expect(content).toContain("Disallow: /api/");
     expect(content).toContain("Disallow: /auth/");
     expect(content).toContain("Disallow: /user/");
+    // Pages that need a login: crawlers rendering them cost database queries
+    expect(content).toContain("Disallow: /resource/*/edit");
+    expect(content).toContain("Disallow: /resource/*/clone");
+    expect(content).toContain("Disallow: /lesson-plan/*/edit");
     expect(content).toContain("Sitemap: https://improvdb.com/sitemap.xml");
   });
 
