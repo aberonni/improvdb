@@ -4,5 +4,8 @@ Disallow: /admin/
 Disallow: /api/
 Disallow: /auth/
 Disallow: /user/
+Disallow: /resource/*/edit
+Disallow: /resource/*/clone
+Disallow: /lesson-plan/*/edit
 
 Sitemap: https://improvdb.com/sitemap.xml
