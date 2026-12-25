@@ -19,14 +19,14 @@ services:
   # Catches emails sent by the app so tests can read them through its API.
   # Chaos lets tests make SMTP fail on purpose.
   mailpit:
-    image: axllent/mailpit:v1.34.1
+    image: axllent/mailpit:v1.35.1
     environment:
       - MP_ENABLE_CHAOS=true
       - MP_SMTP_AUTH_ACCEPT_ANY=true
       - MP_SMTP_AUTH_ALLOW_INSECURE=true
 
   test:
-    image: mcr.microsoft.com/playwright:v1.66.0-jammy
+    image: mcr.microsoft.com/playwright:v1.66.1-jammy
     working_dir: /app
     environment:
       - DATABASE_URL=postgres://postgres:secret@postgres:5432/postgres
