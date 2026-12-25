@@ -9,12 +9,12 @@ description: Run ImprovDB for real and look at a change in the browser, signed o
 
 ## 1. Use a local database
 
-Only ever a Postgres on localhost: seeding and migrations rewrite it. Check `DATABASE_URL` first (`echo "${DATABASE_URL%%@*}@…"` hides the password) and stop if its host isn't `localhost` or `127.0.0.1`.
+Only ever a Postgres on localhost: seeding and migrations rewrite it. Check `DATABASE_URL` first (`echo "${DATABASE_URL%%@*}@…"` hides the password) and stop if its host isn't `localhost` or `127.0.0.1`. The seed only accepts `127.0.0.1`, spelled that way.
 
-- **Cloud session**: the environment's setup script installed Postgres and set `DATABASE_URL` and the other variables. Start it with `service postgresql start`.
+- **Cloud session**: the environment sets `DATABASE_URL` and has Postgres installed. Start it with `service postgresql start`. If there's no `.env`, run `cp .env.example .env`: the app needs its placeholder values to start.
 - **Local**: `docker compose -f docker-compose.postgres.yml up -d`, with `.env` pointing at it.
 
-Then build it and fill it with the seed data:
+Then build it and fill it with the seed data. The seed fails on a database that already has it, as in a cloud session that started with the repository, so skip it there:
 
 ```bash
 npx prisma migrate deploy
@@ -29,7 +29,21 @@ Run `npm run dev` in the background and wait until `curl -sf http://localhost:30
 
 Open the pages the change touches, in a browser tool if you have one, otherwise with a Playwright script (`npx playwright install chromium` first). Take a screenshot of each.
 
-To be signed in, set the cookie `next-auth.session-token` on `localhost` to `sessionTokenUser` (a regular user) or `sessionTokenAdmin` (an admin) from `prisma/seedUtils.ts`. Check each role the change affects, and signed out.
+To be signed in, make a session cookie. Sessions are signed tokens, so the `sessionToken` values in `prisma/seedUtils.ts` don't work as cookies. With `user@e2e.com` (a regular user) or `admin@e2e.com` (an admin):
+
+```bash
+node --env-file=.env -e '
+const { encode } = require("next-auth/jwt"), { Client } = require("pg");
+(async () => {
+  const db = new Client(process.env.DATABASE_URL);
+  await db.connect();
+  const { rows: [u] } = await db.query(`select id, name, email, role from "User" where email = $1`, [process.argv[1]]);
+  await db.end();
+  console.log(await encode({ token: { ...u, sub: u.id }, secret: process.env.NEXTAUTH_SECRET }));
+})()' user@e2e.com
+```
+
+Set it as the cookie `next-auth.session-token` on `localhost`, and check that `/api/auth/session` returns the user. Check each role the change affects, and signed out.
 
 Emails need Mailpit (`docker-compose.test.yml`); without it, sending one fails. Say so rather than calling that part verified.
 

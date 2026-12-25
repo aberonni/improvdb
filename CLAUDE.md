@@ -18,7 +18,7 @@ E2E and Lighthouse need Docker and a production build, so they run in CI and loc
 - Schema changes go in `prisma/schema/*.prisma` together with a migration in `prisma/schema/migrations/` (`npx prisma migrate dev --name <name>` against a local database). Production applies migrations in the build, and check.sh fails while the schema and the migrations differ.
 - Run `npx prisma generate` after a schema change: Prisma 7's `db push` and `migrate dev` no longer do. Import the client from `@/generated/prisma/client` on the server, and enums from `@/lib/enums` in code that reaches the browser, which can't load the Prisma client.
 - `relationMode = "prisma"`: there are no foreign keys in the database, so deletes must remove related rows themselves.
-- `prisma/seedData.json` is a snapshot of production; `prisma/seedUtils.ts` holds the seeded users' session tokens.
+- `prisma/seedData.json` is a snapshot of production; `prisma/seed.ts` adds the users `user@e2e.com` and `admin@e2e.com`.
 
 ## Rules
 

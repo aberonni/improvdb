@@ -37,7 +37,7 @@ pg_dir=$(mktemp -d)
 port=$(node -e 'const s=require("net").createServer().listen(0,"127.0.0.1",()=>{console.log(s.address().port);s.close()})')
 cleanup() {
   as_pg "$pg_bin/pg_ctl" -D "$pg_dir/data" -m immediate stop >/dev/null 2>&1
-  rm -rf "$pg_dir"
+  rm -rf "$pg_dir" "${logs:-}"
 }
 trap cleanup EXIT
 as_pg "$pg_bin/initdb" -D "$pg_dir/data" -U postgres --auth=trust -E UTF8 --no-locale >/dev/null || exit 1
@@ -55,10 +55,11 @@ export EMAIL_SERVER_PASSWORD=check EMAIL_FROM="ImprovDB <noreply@improvdb.test>"
 unset DATABASE_URL_POOLED SHADOW_DATABASE_URL SENTRY_DSN UPSTASH_REDIS_REST_URL UPSTASH_REDIS_REST_TOKEN
 
 failed=()
+logs=$(mktemp -d)
 step() {
   local name=$1; shift
   echo "== $name"
-  if "$@"; then echo "ok: $name"; else echo "FAILED: $name"; failed+=("$name"); fi
+  if "$@" 2>&1 | tee "$logs/$name"; then echo "ok: $name"; else echo "FAILED: $name"; failed+=("$name"); fi
 }
 # Diffs against a shadow database: Prisma 7 refuses one equal to DATABASE_URL,
 # which this diff doesn't need
@@ -78,6 +79,11 @@ step "migrations apply" npx prisma migrate deploy
 step "integration tests" npm run test:integration
 
 if [ ${#failed[@]} -gt 0 ]; then
+  # Repeat what failed last: the Stop hook shows Claude only the end of the output
+  for name in "${failed[@]}"; do
+    echo "== $name failed:"
+    tail -n 25 "$logs/$name" | tail -c 2500
+  done
   echo "check.sh failed: ${failed[*]}"
   exit 1
 fi
