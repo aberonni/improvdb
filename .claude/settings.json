@@ -1,4 +1,54 @@
 {
+  "permissions": {
+    "deny": [
+      "Read(.env)",
+      "Read(.env.local)",
+      "Read(.env.*.local)",
+      "Read(.env.production)",
+      "Read(.env.development)",
+      "Edit(./.claude/hooks/**)",
+      "Edit(./.claude/settings.json)",
+      "Edit(./.claude/settings.local.json)",
+      "Edit(./scripts/check.sh)",
+      "Bash(git reset --hard *)",
+      "Bash(git checkout -- *)",
+      "Bash(git checkout * -- *)",
+      "Bash(git checkout . *)",
+      "Bash(git checkout -f *)",
+      "Bash(git restore *)",
+      "Bash(git switch --discard-changes *)",
+      "Bash(git switch -f *)",
+      "Bash(git clean *)",
+      "Bash(git stash drop *)",
+      "Bash(git stash clear *)",
+      "Bash(git branch -D *)",
+      "Bash(git push --force*)",
+      "Bash(git push * --force*)",
+      "Bash(git push -f *)",
+      "Bash(git push * -f)",
+      "Bash(git push * -f *)",
+      "Bash(git push * +*)",
+      "Bash(git push * main)",
+      "Bash(git push * main *)",
+      "Bash(git push *:main*)",
+      "Bash(gh pr merge *)",
+      "Bash(gh release create *)",
+      "Bash(gh release delete *)",
+      "Bash(gh repo delete *)",
+      "Bash(npm publish *)",
+      "Bash(vercel *)",
+      "Bash(npx vercel *)",
+      "Bash(npx prisma migrate reset *)",
+      "Bash(npx prisma db push *--force-reset*)",
+      "Bash(npx prisma db push *--accept-data-loss*)",
+      "Bash(docker compose *down*-v*)",
+      "Bash(docker-compose *down*-v*)",
+      "Bash(docker volume rm *)",
+      "Bash(docker volume prune *)",
+      "Bash(rm -rf *)",
+      "Bash(rm -fr *)"
+    ]
+  },
   "hooks": {
     "PreToolUse": [
       {
@@ -6,7 +56,21 @@
         "hooks": [
           {
             "type": "command",
-            "command": "jq -r '.tool_input.file_path // empty' | grep -q '/src/components/ui/' && { echo 'src/components/ui/ is vendored shadcn/ui code: change it with `npx shadcn@latest add <name> --overwrite`, then reapply and record the customizations listed under \"Component Library\" in CLAUDE.md. Style app usages through className instead.' >&2; exit 2; } || exit 0"
+            "command": "jq -r '.tool_input.file_path // empty' | grep -q '/src/components/ui/' && { echo 'src/components/ui/ is vendored shadcn/ui code: change it with `npx shadcn@latest add <name> --overwrite`, then reapply and record the customizations listed under \"shadcn/ui\" in CLAUDE.md. Style app usages through className instead.' >&2; exit 2; } || exit 0"
+          }
+        ]
+      }
+    ],
+    "Stop": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "bash",
+            "args": [
+              "${CLAUDE_PROJECT_DIR}/.claude/hooks/on-stop.sh"
+            ],
+            "timeout": 600
           }
         ]
       }

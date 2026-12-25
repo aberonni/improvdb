@@ -1,4 +1,8 @@
-name: Lint & Type Check
+# Runs scripts/check.sh, the same checks the Stop hook runs in cloud sessions:
+# typecheck, lint, unit tests, migrations and integration tests. It starts its
+# own Postgres from the one installed on the runner image. The job keeps its
+# name because branch protection requires "lint-and-typecheck".
+name: Checks
 
 on:
   push:
@@ -6,13 +10,13 @@ on:
   pull_request:
     branches: [main, master]
 
-env:
-  DATABASE_URL: "https://fake.com"
-  NODE_ENV: "test"
+permissions:
+  contents: read
 
 jobs:
   lint-and-typecheck:
     runs-on: ubuntu-latest
+    timeout-minutes: 15
 
     steps:
       - name: Checkout
@@ -24,20 +28,5 @@ jobs:
           node-version-file: ".node-version"
           cache: "npm"
 
-      - name: Create dummy env file
-        run: cp .env.example .env
-
-      - name: Install Dependencies
-        run: npm ci
-
-      - name: Typecheck
-        run: npm run typecheck
-
-      - name: Lint
-        run: npm run lint
-
-      - name: Playwright package matches Docker image
-        run: ./scripts/check-playwright-version.sh
-
-      - name: Unit tests
-        run: npm test
+      - name: Checks
+        run: ./scripts/check.sh
