@@ -148,6 +148,8 @@ E2E tests use Playwright and run in Docker to ensure consistent screenshot compa
 ### Dependency updates
 Renovate (`renovate.json`) opens grouped non-major PRs and one PR per major, and auto-merges them when CI is green. Vercel builds no preview for Renovate branches (`vercel.json`), so they create no preview database. Use the `/fix-deps` skill to fix a failing update branch locally.
 
+TypeScript 7 (`@typescript/native`) runs `npm run typecheck` and the typed ESLint rules, through typescript-eslint's experimental `tsgo` backend (`eslint.config.js`). TypeScript 6 stays installed as `typescript` (an alias of `@typescript/typescript6`), because typescript-eslint and eslint-config-next still load its API. Go back to a single `typescript` once the `typescript` peer dependency of both accepts 7. Check the published packages (`npm view @typescript-eslint/parser peerDependencies`) rather than a closed upstream issue: those have closed on experimental support alone.
+
 Tests include visual regression testing with snapshots stored in `tests/` directory.
 
 ### Authentication Flow
