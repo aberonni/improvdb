@@ -12,7 +12,8 @@ export default [
     languageOptions: {
       parser: tseslintParser,
       parserOptions: {
-        project: true,
+        // Typed rules use TypeScript 7 (@typescript/native) instead of 6
+        projectService: { EXPERIMENTAL_backend: "tsgo" },
       },
     },
     settings: {

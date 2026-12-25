@@ -24,11 +24,6 @@
       "addLabels": ["major-update"]
     },
     {
-      "description": "typescript-eslint supports TypeScript <6.1 only (its `typescript` peer dependency). Remove this rule once a typescript-eslint release accepts TypeScript 7, tracked in https://github.com/typescript-eslint/typescript-eslint/issues/10940.",
-      "matchPackageNames": ["typescript"],
-      "allowedVersions": "<7"
-    },
-    {
       "description": "@playwright/test must match the browsers in the Playwright Docker image (CI and docker-compose.test.yml), so update them together. New browser versions may need `npm run test:e2e:update`.",
       "matchPackageNames": ["@playwright/test", "mcr.microsoft.com/playwright"],
       "groupName": "playwright",
